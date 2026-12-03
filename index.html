@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Photo Studio</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+  text-align: center;
+  margin: 0;
+}
+header {
+  background: #172554;
+  color: white;
+  padding: 25px;
+}
+.box {
+  background: white;
+  margin: 25px auto;
+  padding: 20px;
+  max-width: 400px;
+  border-radius: 12px;
+}
+input, select, button {
+  width: 90%;
+  padding: 12px;
+  margin: 10px;
+  box-sizing: border-box;
+}
+button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📸 My Photo Studio</h1>
+<p>Online Photo Booking Available</p>
+<p>अब घर बैठे फोटो बुक करें!</p>
+</header>
+
+<div class="box">
+<h2>Book Your Photo</h2>
+
+<form onsubmit="bookPhoto(event)">
+<input id="name" placeholder="Your Name" required>
+
+<input id="phone" placeholder="Mobile Number"
+type="tel" required>
+
+<select id="service">
+<option>Passport Size Photo</option>
+<option>Wedding Photography</option>
+<option>Birthday Photography</option>
+<option>Event Photography</option>
+<option>Other Photography</option>
+</select>
+
+<input id="date" type="date" required>
+
+<button type="submit">Book Now on WhatsApp</button>
+</form>
+</div>
+
+<script>
+function bookPhoto(e) {
+ e.preventDefault();
+
+ let name = document.getElementById("name").value;
+ let phone = document.getElementById("phone").value;
+ let service = document.getElementById("service").value;
+ let date = document.getElementById("date").value;
+
+ let message = `Hello, I want to book a photo session.
+Name: ${name}
+Phone: ${phone}
+Service: ${service}
+Date: ${date}`;
+
+ let studioNumber = "91XXXXXXXXXX";
+
+ window.open(
+ "https://wa.me/" + studioNumber +
+ "?text=" + encodeURIComponent(message),
+ "_blank"
+ );
+}
+</script>
+
+</body>
+</html>
